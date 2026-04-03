@@ -1,0 +1,43 @@
+
+:root {
+  --font-head: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --bg:        #f5f3ef;
+  --bg-card:   #ffffff;
+  --bg-input:  #ffffff;
+  --border:    #e2ddd6;
+  --text:      #1a1714;
+  --text-2:    #5c5652;
+  --text-3:    #9b9590;
+  --accent:    #2563eb;
+  --accent-2:  #1d4ed8;
+  --success:   #16a34a;
+  --success-2: #15803d;
+  --warn:      #d97706;
+  --danger:    #dc2626;
+  --hint-border: #f59e0b;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+  --radius:    14px;
+  --radius-sm: 8px;
+  --radius-full: 999px;
+  --transition: 200ms ease;
+}
+[data-theme="dark"] {
+  --bg:        #0d1117;
+  --bg-card:   #161b22;
+  --bg-input:  #21262d;
+  --border:    #30363d;
+  --text:      #e6edf3;
+  --text-2:    #8b949e;
+  --text-3:    #484f58;
+  --accent:    #58a6ff;
+  --accent-2:  #388bfd;
+  --success:   #3fb950;
+  --success-2: #2ea043;
+  --warn:      #d29922;
+  --danger:    #f85149;
+  --hint-border: #d29922;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.4);
+}

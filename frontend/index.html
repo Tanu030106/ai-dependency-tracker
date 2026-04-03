@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThinkFirst – Memory Loss Prevention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+        <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🧠</span>
+        <span class="logo-text">ThinkFirst</span>
+      </div>
+      <div class="header-right">
+        <div class="score-pill">
+          <span class="score-label">Score</span>
+          <span class="score-val" id="header-score">--</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Screen 1: Input -->
+      <section class="screen active" id="screen-input">
+        <div class="hero">
+          <h1 class="hero-title">What do you want<br><em>to know?</em></h1>
+          <p class="hero-sub">Type your question below — we'll help you think first.</p>
+        </div>
+        <div class="input-card">
+          <textarea id="user-query" placeholder="e.g. What is 25 × 4? or Explain photosynthesis…" rows="3"></textarea>
+          <button class="btn-primary" id="submit-query">Ask Question →</button>
+        </div>
+        <div class="examples-section">
+          <p class="examples-label">Try these quick examples</p>
+          <div class="chips">
+            <button class="chip" data-query="What is 25 × 4?">25 × 4 = ?</button>
+            <button class="chip" data-query="What is the capital of France?">Capital of France</button>
+            <button class="chip" data-query="Explain photosynthesis in simple terms">Photosynthesis</button>
+            <button class="chip" data-query="What is 144 ÷ 12?">144 ÷ 12 = ?</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Think -->
+      <section class="screen" id="screen-think">
+        <div class="think-header">
+          <span class="big-emoji">💭</span>
+          <h2>Take a moment to think!</h2>
+          <p class="think-sub">Try solving this yourself first — it builds your memory.</p>
+        </div>
+        <div class="question-card">
+          <span class="card-label">Your Question</span>
+          <p id="display-question" class="card-text"></p>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-ring">
+            <svg viewBox="0 0 110 110">
+              <circle class="ring-bg" cx="55" cy="55" r="48"/>
+              <circle class="ring-fg" id="timer-circle" cx="55" cy="55" r="48"/>
+            </svg>
+            <div class="timer-num" id="timer-display">15</div>
+          </div>
+          <p class="timer-sub">seconds remaining</p>
+        </div>
+        <div class="think-actions">
+          <button class="btn-outline" id="skip-thinking">I need help now</button>
+          <button class="btn-success" id="i-solved-it">✓ I solved it!</button>
+        </div>
+      </section>
+
+      <!-- Screen 3: Hints -->
+      <section class="screen" id="screen-hint">
+        <div class="hint-header">
+          <span class="big-emoji">💡</span>
+          <h2>Here's a Hint</h2>
+        </div>
+        <div class="question-card small">
+          <p id="hint-question" class="card-text"></p>
+        </div>
+        <div id="hints-container" class="hints-list"></div>
+        <div id="motivation-line" class="motivation-line hidden"></div>
+        <div class="hint-actions">
+          <div class="hint-meta">Hints used: <strong id="hints-used">1</strong> / <strong id="hints-total">3</strong></div>
+          <button class="btn-outline" id="need-more-hint">Another hint →</button>
+          <button class="btn-success" id="got-it">✓ I got it!</button>
+          <button class="btn-primary" id="show-answer">Show Full Answer</button>
+        </div>
+      </section>
+
+      <!-- Screen 4: Answer -->
+      <section class="screen" id="screen-answer">
+        <div class="answer-header">
+          <span class="big-emoji">✨</span>
+          <h2>Here's the Answer</h2>
+        </div>
+        <div class="question-card small">
+          <p id="answer-question" class="card-text"></p>
+        </div>
+        <div class="answer-box">
+          <p id="final-answer"></p>
+        </div>
+        <div class="session-summary">
+          <h3>Session Summary</h3>
+          <div class="summary-row"><span>⏱️ Time thinking</span><strong id="time-spent">0s</strong></div>
+          <div class="summary-row"><span>💡 Hints used</span><strong id="summary-hints">0</strong></div>
+          <div class="summary-row"><span>🎯 Self solved</span><strong id="self-solved">No</strong></div>
+        </div>
+        <button class="btn-primary" id="ask-another">Ask Another Question</button>
+      </section>
+
+      <!-- Screen 5: Dashboard -->
+      <section class="screen" id="screen-dashboard">
+        <div class="dash-header">
+          <h2>Your Dashboard</h2>
+          <button class="btn-ghost" id="back-to-input">← Back</button>
+        </div>
+        <div class="score-card-big">
+          <div class="score-ring-big">
+            <svg viewBox="0 0 110 110">
+              <circle class="ring-bg" cx="55" cy="55" r="48"/>
+              <circle class="ring-fg score-ring-fg" id="score-circle" cx="55" cy="55" r="48"/>
+            </svg>
+            <div class="score-num-big" id="main-score">--</div>
+          </div>
+          <div class="score-text">
+            <h3>Thinking Score</h3>
+            <p id="score-status" class="score-status">Ask questions to get started!</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-tile"><span class="tile-icon">❓</span><span class="tile-num" id="total-questions">0</span><span class="tile-label">Questions</span></div>
+          <div class="stat-tile"><span class="tile-icon">🧠</span><span class="tile-num" id="self-solved-count">0</span><span class="tile-label">Self Solved</span></div>
+          <div class="stat-tile"><span class="tile-icon">💡</span><span class="tile-num" id="avg-hints">0</span><span class="tile-label">Avg Hints</span></div>
+          <div class="stat-tile"><span class="tile-icon">⏱️</span><span class="tile-num" id="avg-think-time">0s</span><span class="tile-label">Avg Think</span></div>
+        </div>
+        <div class="dep-card">
+          <h3>AI Dependency Level</h3>
+          <div class="dep-bar"><div class="dep-fill" id="dependency-fill"></div></div>
+          <div class="dep-labels"><span>Independent</span><span>Moderate</span><span>Dependent</span></div>
+          <p class="dep-warning hidden" id="dependency-warning"></p>
+        </div>
+        <div class="history-card">
+          <h3>Recent Activity</h3>
+          <div class="history-list" id="history-list"></div>
+        </div>
+        <button class="btn-danger-outline" id="reset-data">Reset All Data</button>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="screen-input"><span>💬</span><span>Ask</span></button>
+      <button class="nav-btn" data-screen="screen-dashboard"><span>📊</span><span>Dashboard</span></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
