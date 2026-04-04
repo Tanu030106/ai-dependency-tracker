@@ -1,11 +1,13 @@
-".env" 
-"venv/" 
-"tracker.db" 
-"node_modules/" 
-".env" 
-"venv/" 
-"tracker.db" 
-".env" 
-"venv/" 
-".env" 
-"venv/" 
+# Environment variables
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Database
+tracker.db
+
+# OS files
+.DS_Store
